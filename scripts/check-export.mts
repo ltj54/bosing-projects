@@ -3,10 +3,12 @@ import { existsSync, readFileSync } from "node:fs";
 
 const basePath = "/bosing-projects";
 const projectSlugs = ["middenmeer", "krimpen", "vlaardingen", "antwerp", "archive"];
+const serviceIds = ["engineering", "manufacturing", "installation", "project-management"];
 const testRecipient = process.env.BOSING_FORMSUBMIT_TEST_RECIPIENT;
 
 function checkPage(path: string, language: string, otherPath: string) {
   const html = readFileSync(`out${path}index.html`, "utf8");
+  assert.doesNotMatch(html, /bosing-bv\.net/i, path);
   assert.match(html, /name="robots" content="noindex, nofollow"/);
   assert.match(html, /href="#main"/);
   assert.match(html, /<main id="main" tabindex="-1">/i);
@@ -27,6 +29,14 @@ for (const language of ["en", "nl"]) {
   const prefix = language === "nl" ? "/nl" : "";
   const otherPrefix = language === "nl" ? "" : "/nl";
   const home = checkPage(`${prefix}/`, language, `${otherPrefix}/`);
+  const services = checkPage(`${prefix}/services/`, language, `${otherPrefix}/services/`);
+  assert.ok(services.includes(`href="${basePath}${prefix}/#contact"`));
+  assert.ok(services.includes(`href="${basePath}${prefix}/projects/archive/#synres-almoco"`));
+  for (const id of serviceIds) {
+    assert.ok(home.includes(`href="${basePath}${prefix}/services/#${id}"`), id);
+    assert.ok(services.includes(`href="#${id}"`), id);
+    assert.ok(services.includes(`id="${id}"`), id);
+  }
   const mobilePhoto = /srcSet="\/bosing-projects\/(_next\/static\/media\/krimpen-site-480[^"]*\.webp)"/i.exec(home);
   assert.ok(mobilePhoto && existsSync(`out/${mobilePhoto[1]}`), "mobile Krimpen photo");
 
@@ -50,6 +60,9 @@ for (const language of ["en", "nl"]) {
     const suffix = `/projects/${slug}/`;
     assert.ok(home.includes(`href="${basePath}${prefix}${suffix}"`), slug);
     const project = checkPage(prefix + suffix, language, otherPrefix + suffix);
+    if (slug === "archive") {
+      assert.ok(project.includes('id="synres-almoco"'));
+    }
     assert.doesNotMatch(project, /<form\b/);
     for (const section of ["projects", "contact"]) {
       assert.ok(project.includes(`href="${basePath}${prefix}/#${section}"`), slug);

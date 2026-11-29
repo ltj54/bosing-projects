@@ -11,7 +11,6 @@ export default function Middenmeer() {
       assignment="Reddyn built a new substation to accommodate more wind generation in the Wieringermeer. The first 14 bays were delivered in 2018, followed by six more in 2019."
       responsibility="BOSING handled the primary design of the high-voltage installations and their supporting steelwork, using BIM and systems engineering to review the design with the client."
       delivered="BOSING designed the equipment layout, interconnections and steel structures. The team also planned and coordinated factory acceptance inspections for both uncoated and galvanised steel structures."
-      source="https://bosing-bv.net/en/projects-all/144-150kv-station-e"
     />
   );
 }

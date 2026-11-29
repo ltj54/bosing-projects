@@ -3,17 +3,21 @@ import Link from "next/link";
 import krimpenSite from "./assets/krimpen-site.jpg";
 import krimpenSiteMobile from "./assets/krimpen-site-480.webp";
 import { homeCopy } from "./home-copy";
+import { serviceCopy, serviceIds } from "./service-copy";
 import type { Language } from "./site-shell";
 
 export function Home({ language }: Readonly<{ language: Language }>) {
   const copy = homeCopy[language];
-  const projects = language === "nl" ? "/nl/projects" : "/projects";
+  const services = serviceCopy[language];
+  const home = language === "nl" ? "/nl/" : "/";
+  const projects = `${home}projects`;
+  const contact = `${home}#contact`;
   const testRecipient = process.env.BOSING_FORMSUBMIT_TEST_RECIPIENT;
   const [formTitle, testNote, name, email, company, phone, message, send] = copy.form;
 
   return (
     <>
-      <section className="project-intro" aria-labelledby="intro-title">
+      <section className="hero" aria-labelledby="intro-title">
         <div className="wrap project-layout">
           <h1 id="intro-title">{copy.headline}</h1>
           <figure className="feature-photo">
@@ -25,17 +29,23 @@ export function Home({ language }: Readonly<{ language: Language }>) {
           </figure>
           <div className="feature-summary">
             <p>{copy.intro}</p>
-            <Link className="text-link" href={`${projects}/krimpen/`}>{copy.readCase}</Link>
+            <Link className="text-link feature-cta" href={`${projects}/krimpen/`}>{copy.readCase}</Link>
           </div>
         </div>
       </section>
 
       <section className="wrap section" id="capabilities" aria-labelledby="services-title">
-        <h2 id="services-title">{copy.servicesTitle}</h2>
+        <h2 id="services-title">{services.title}</h2>
         <dl className="services">
-          {copy.services.map(([title, detail]) => (
-            <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>
-          ))}
+          {serviceIds.map((id) => {
+            const area = services.areas[id];
+            return (
+              <div key={id}>
+                <dt><Link className="text-link" href={`${home}services/#${id}`}>{area.title}</Link></dt>
+                <dd>{area.summary}</dd>
+              </div>
+            );
+          })}
         </dl>
       </section>
 
@@ -62,12 +72,7 @@ export function Home({ language }: Readonly<{ language: Language }>) {
         <h2 id="quality-title">{copy.quality}</h2>
         <div className="case-copy">
           <p>{copy.qualityIntro}</p>
-          <p>{copy.qualityRecords}</p>
-          <p>{copy.qualityScope}</p>
-          <div className="case-actions">
-            <a className="text-link" href="https://bosing-bv.net/en/news-all/102-certificates-are-in">{copy.historicalSource}</a>
-            <a className="text-link" href="https://bosing-bv.net/en/services">{copy.fabricationSource}</a>
-          </div>
+          <Link className="text-link" href={contact}>{copy.tenderContact}</Link>
         </div>
       </section>
 

@@ -35,7 +35,7 @@ export function SiteShell({ language, children }: Readonly<{ language: Language;
               <LanguageSwitcher language={language} />
               <nav aria-label={dutch ? "Hoofdmenu" : "Main"}>
                 <Link href={`${home}#about`}>{dutch ? "Over ons" : "About"}</Link>
-                <Link href={`${home}#capabilities`}>{dutch ? "Diensten" : "Services"}</Link>
+                <Link href={`${home}services/`}>{dutch ? "Diensten" : "Services"}</Link>
                 <Link href={`${home}#projects`}>{dutch ? "Projecten" : "Projects"}</Link>
                 <Link href={`${home}#contact`}>Contact</Link>
               </nav>
