@@ -1,0 +1,26 @@
+{
+  "name": "bosing-projects",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "next dev --webpack -H 127.0.0.1 --port 3112",
+    "build": "next build",
+    "lint": "eslint app next.config.ts",
+    "check:export": "node scripts/check-export.mts"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "16.4.6",
+    "typescript": "^6.0.0"
+  }
+}

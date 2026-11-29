@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+.idea/
+*.iml
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+*.log
+*.tmp
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+private/
+AVTALEUTKAST_NETTSIDE_OG_DRIFT.md
