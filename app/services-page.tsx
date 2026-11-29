@@ -31,7 +31,7 @@ export function ServicesPage({ language }: Readonly<{ language: Language }>) {
             </section>
           );
         })}
-        <Link className="text-link service-contact" href={`${home}#contact`}>{copy.contact}</Link>
+        <Link className="text-link service-contact" href={`${home}contact/`}>{copy.contact}</Link>
       </div>
     </>
   );

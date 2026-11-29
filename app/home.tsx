@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import krimpenSite from "./assets/krimpen-site.jpg";
 import krimpenSiteMobile from "./assets/krimpen-site-480.webp";
+import { ContactSection } from "./contact-section";
 import { homeCopy } from "./home-copy";
 import { serviceCopy, serviceIds } from "./service-copy";
 import type { Language } from "./site-shell";
@@ -11,9 +12,6 @@ export function Home({ language }: Readonly<{ language: Language }>) {
   const services = serviceCopy[language];
   const home = language === "nl" ? "/nl/" : "/";
   const projects = `${home}projects`;
-  const contact = `${home}#contact`;
-  const testRecipient = process.env.BOSING_FORMSUBMIT_TEST_RECIPIENT;
-  const [formTitle, testNote, name, email, company, phone, message, send] = copy.form;
 
   return (
     <>
@@ -29,7 +27,10 @@ export function Home({ language }: Readonly<{ language: Language }>) {
           </figure>
           <div className="feature-summary">
             <p>{copy.intro}</p>
-            <Link className="text-link feature-cta" href={`${projects}/krimpen/`}>{copy.readCase}</Link>
+            <div className="hero-actions">
+              <Link className="text-link feature-cta" href={`${home}contact/`}>{copy.contact}</Link>
+              <Link className="text-link hero-case-link" href={`${projects}/krimpen/`}>{copy.readCase}</Link>
+            </div>
           </div>
         </div>
       </section>
@@ -50,21 +51,10 @@ export function Home({ language }: Readonly<{ language: Language }>) {
       </section>
 
       <section className="wrap section split" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">{copy.about}</h2>
         <div className="about-copy">
-          <h2 id="about-title">{copy.about}</h2>
           <p>{copy.history}</p>
-          <p>{copy.approach}</p>
-        </div>
-        <div>
-          <dl className="company-facts">
-            {copy.capacity.map(([label, detail]) => (
-              <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>
-            ))}
-          </dl>
-          <p className="company-update">
-            <time dateTime="2026-11-19">{copy.updateDate}</time>
-            <a className="text-link" href="https://virksomhet.brreg.no/nb/oppslag/enheter/938810230">{copy.update}</a>
-          </p>
+          <Link className="text-link" href={`${home}about/`}>{copy.aboutLink}</Link>
         </div>
       </section>
 
@@ -72,7 +62,7 @@ export function Home({ language }: Readonly<{ language: Language }>) {
         <h2 id="quality-title">{copy.quality}</h2>
         <div className="case-copy">
           <p>{copy.qualityIntro}</p>
-          <Link className="text-link" href={contact}>{copy.tenderContact}</Link>
+          <Link className="text-link" href={`${home}about/#quality`}>{copy.qualityLink}</Link>
         </div>
       </section>
 
@@ -80,10 +70,10 @@ export function Home({ language }: Readonly<{ language: Language }>) {
         <div className="wrap section split">
           <div>
             <h2 id="projects-title">{copy.projectsTitle}</h2>
-            <Link className="text-link" href={`${projects}/archive/`}>{copy.archive}</Link>
+            <Link className="text-link" href={`${projects}/`}>{copy.allProjects}</Link>
           </div>
           <ul className="project-list">
-            {copy.projects.map(([slug, title, detail]) => (
+            {copy.projects.slice(0, 2).map(([slug, title, detail]) => (
               <li key={slug}>
                 <Link className="text-link" href={`${projects}/${slug}/`}>{title}</Link>
                 <p>{detail}</p>
@@ -93,33 +83,7 @@ export function Home({ language }: Readonly<{ language: Language }>) {
         </div>
       </section>
 
-      <section className="contact" id="contact" aria-labelledby="contact-title">
-        <div className="wrap contact-inner">
-          <div className="contact-line">
-            <h2 id="contact-title">{copy.contact}</h2>
-            <div className="contact-links">
-              <a className="text-link" href="mailto:info@bosing-bv.com">info@bosing-bv.com</a>
-              <a className="text-link" href="tel:+31102239603">+31 10 223 9603</a>
-              <a className="text-link" href="https://nl.linkedin.com/company/bosing-engineers-%26-consultants">{copy.linkedin}</a>
-            </div>
-          </div>
-          {testRecipient && (
-            <details className="contact-test" open>
-              <summary>{formTitle}</summary>
-              <form className="contact-form" action={`https://formsubmit.co/${testRecipient}`} method="post" aria-describedby="contact-test-note">
-                <p id="contact-test-note">{testNote}</p>
-                <input type="hidden" name="_subject" value="BOSING preview — contact form test" />
-                <label><span>{name}</span><input name="name" autoComplete="name" required /></label>
-                <label><span>{email}</span><input name="email" type="email" autoComplete="email" required /></label>
-                <label><span>{company}</span><input name="company" autoComplete="organization" /></label>
-                <label><span>{phone}</span><input name="phone" type="tel" autoComplete="tel" /></label>
-                <label><span>{message}</span><textarea name="message" rows={4} required /></label>
-                <button type="submit">{send}</button>
-              </form>
-            </details>
-          )}
-        </div>
-      </section>
+      <ContactSection language={language} />
     </>
   );
 }

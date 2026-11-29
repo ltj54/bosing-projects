@@ -20,7 +20,7 @@ export const serviceCopy = {
         projectLabel: "Primary electrical design at Krimpen",
       },
       manufacturing: {
-        title: "Manufacturing & supply",
+        title: "Steel fabrication & supply",
         summary: "In-house steel fabrication and supply of supports for electrical equipment and cable systems.",
         details: [
           "Fabrication in BOSING’s workshop of more than 800 m², with cutting, drilling, milling and welding facilities.",

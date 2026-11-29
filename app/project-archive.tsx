@@ -11,8 +11,8 @@ const references = [
     id: "exxonmobil",
     name: "ExxonMobil refinery expansion",
     nameNl: "Uitbreiding raffinaderij ExxonMobil",
-    description: "Basic and detailed engineering of structural steel platforms, pipe supports and access structures at Europoort.",
-    descriptionNl: "Basis- en detailengineering van stalen platforms, leidingondersteuningen en toegangsconstructies in Europoort.",
+    description: "Basic and detailed engineering for about 350 tonnes of structural steel at Europoort, including platforms, pipe supports and access structures.",
+    descriptionNl: "Basis- en detailengineering voor circa 350 ton staalconstructies in Europoort, waaronder platforms, leidingondersteuningen en toegangsconstructies.",
   },
   {
     id: "synres-almoco",
@@ -50,7 +50,7 @@ export function ProjectArchive({ language }: Readonly<{ language: Language }>) {
     <>
       <section className="project-intro" aria-labelledby="archive-title">
         <div className="wrap case-head">
-          <Link className="text-link back" href={dutch ? "/nl/#projects" : "/#projects"}>{dutch ? "Terug naar projecten" : "Back to projects"}</Link>
+          <Link className="text-link back" href={dutch ? "/nl/projects/" : "/projects/"}>{dutch ? "Terug naar projecten" : "Back to projects"}</Link>
           <h1 id="archive-title">{archiveTitle[language]}</h1>
         </div>
       </section>

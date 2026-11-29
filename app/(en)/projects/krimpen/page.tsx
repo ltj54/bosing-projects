@@ -9,6 +9,11 @@ export default function Krimpen() {
     <ProjectCase
       title={"Krimpen 150\u00a0kV substation"}
       location="Krimpen aan den IJssel, Netherlands"
+      facts={[
+        ["Voltage", "150 kV"],
+        ["Commissioning party", "Joulz Energy Solutions"],
+        ["Grid operator", "TenneT"],
+      ]}
       assignment="Joulz Energy Solutions commissioned BOSING to help design the replacement of an ageing TenneT substation. TenneT was also adding a 150 kV connection from Krimpen to Marconistraat and Ommoord to strengthen supply to the Rotterdam region."
       responsibility="BOSING designed the primary electrical installations and their supporting steelwork. The team used systems engineering and building information modelling (BIM) to validate the design."
       delivered="BOSING presented its initial designs for the substation bays and RNB transformers to TenneT. These formed the basis for the station design."

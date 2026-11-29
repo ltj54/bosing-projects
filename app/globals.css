@@ -193,8 +193,7 @@ h2 { font-size: clamp(1.85rem, 3.6vw, 3.25rem); }
   font-size: 1.1rem;
 }
 
-.feature-cta {
-  margin-top: 1rem;
+.hero .feature-cta {
   padding: .6rem .95rem;
   border-radius: .2rem;
   background: var(--electric);
@@ -202,8 +201,17 @@ h2 { font-size: clamp(1.85rem, 3.6vw, 3.25rem); }
   text-decoration: none;
 }
 
-.feature-cta:hover { background: #a1efff; }
+.hero .feature-cta:hover { background: #a1efff; }
 .hero .feature-cta:focus-visible { outline-color: var(--electric); }
+.hero .hero-case-link { color: var(--light-ink); }
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem 1.2rem;
+  margin-top: 1rem;
+}
 
 .project-photo {
   display: block;
@@ -249,16 +257,23 @@ h2 { font-size: clamp(1.85rem, 3.6vw, 3.25rem); }
 .company-facts dt { font-weight: 700; }
 .company-facts dd { margin: .15rem 0 0; color: var(--muted); }
 
-.company-update {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 1rem;
-  border-top: 1px solid var(--line);
-  padding-top: .35rem;
+.company-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 4vw, 3rem);
 }
 
-.company-update time { color: var(--muted); font-size: .9rem; }
+.quality-details { margin-top: 1.25rem; }
+.certificate {
+  padding: .85rem 1.1rem .65rem;
+  border-left: 3px solid #007dad;
+  background: var(--steel);
+}
+.certificate p { color: var(--muted); }
+.quality-details h3 { margin: 0 0 .75rem; }
+.quality-details ul { margin: 0; padding-inline-start: 1.25rem; color: var(--muted); }
+.quality-details li + li { margin-top: .6rem; }
+.founder-role { margin-top: .6rem; color: var(--muted); }
 #quality { border-top: 1px solid var(--line); }
 
 .services {
@@ -373,6 +388,16 @@ h2 { font-size: clamp(1.85rem, 3.6vw, 3.25rem); }
 .case-head { padding-block: clamp(1rem, 3.5vw, 2.5rem); }
 .case-head .location { margin-bottom: .45rem; }
 .case-head h1 { font-size: clamp(2.2rem, 4.6vw, 4rem); }
+.project-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem 2.5rem;
+  margin: 1.4rem 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: .8rem;
+}
+.project-facts dt { font-size: .9rem; color: var(--muted); }
+.project-facts dd { margin: 0; font-weight: 700; }
 .case-copy { max-width: 42rem; }
 .case-copy h2 { margin-block: 0 .45rem; font-size: 1.35rem; }
 .case-copy p { margin-bottom: 1.35rem; }
@@ -403,6 +428,7 @@ footer { background: var(--steel); }
   }
 
   .case-content.with-photo,
+  .company-details,
   .services,
   .split { grid-template-columns: minmax(0, 1fr); }
 }

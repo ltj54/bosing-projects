@@ -24,14 +24,36 @@ function checkPage(path: string, language: string, otherPath: string) {
   return html;
 }
 
+function checkContactForm(html: string) {
+  if (testRecipient) {
+    const form = /<form\b[^>]*\baction="([^"]+)"[^>]*\bmethod="post"/i.exec(html);
+    assert.equal(form?.[1], `https://formsubmit.co/${testRecipient}`, "preview form destination");
+    assert.match(html, /<details\b[^>]*\bopen=""[^>]*><summary>/);
+    for (const name of ["company", "phone"]) {
+      assert.ok(html.includes(`name="${name}"`), name);
+    }
+  } else {
+    assert.doesNotMatch(html, /<form\b/);
+  }
+}
+
 assert.ok(existsSync("out/favicon.ico"), "favicon.ico");
 for (const language of ["en", "nl"]) {
   const prefix = language === "nl" ? "/nl" : "";
   const otherPrefix = language === "nl" ? "" : "/nl";
   const home = checkPage(`${prefix}/`, language, `${otherPrefix}/`);
+  const about = checkPage(`${prefix}/about/`, language, `${otherPrefix}/about/`);
+  const portfolio = checkPage(`${prefix}/projects/`, language, `${otherPrefix}/projects/`);
+  const contact = checkPage(`${prefix}/contact/`, language, `${otherPrefix}/contact/`);
   const services = checkPage(`${prefix}/services/`, language, `${otherPrefix}/services/`);
-  assert.ok(services.includes(`href="${basePath}${prefix}/#contact"`));
+  assert.ok(services.includes(`href="${basePath}${prefix}/contact/"`));
   assert.ok(services.includes(`href="${basePath}${prefix}/projects/archive/#synres-almoco"`));
+  assert.ok(home.includes(`class="text-link feature-cta" href="${basePath}${prefix}/contact/"`));
+  assert.ok(home.includes(`href="${basePath}${prefix}/about/#quality"`));
+  assert.ok(about.includes('id="quality"'));
+  assert.match(about, /04189148/);
+  assert.match(about, /08050109/);
+  assert.match(contact, /href="mailto:amir@bosing-bv\.com"/);
   for (const id of serviceIds) {
     assert.ok(home.includes(`href="${basePath}${prefix}/services/#${id}"`), id);
     assert.ok(services.includes(`href="#${id}"`), id);
@@ -40,16 +62,8 @@ for (const language of ["en", "nl"]) {
   const mobilePhoto = /srcSet="\/bosing-projects\/(_next\/static\/media\/krimpen-site-480[^"]*\.webp)"/i.exec(home);
   assert.ok(mobilePhoto && existsSync(`out/${mobilePhoto[1]}`), "mobile Krimpen photo");
 
-  if (testRecipient) {
-    const form = /<form\b[^>]*\baction="([^"]+)"[^>]*\bmethod="post"/i.exec(home);
-    assert.equal(form?.[1], `https://formsubmit.co/${testRecipient}`, "preview form destination");
-    assert.match(home, /<details\b[^>]*\bopen=""[^>]*><summary>/);
-    for (const name of ["company", "phone"]) {
-      assert.ok(home.includes(`name="${name}"`), name);
-    }
-  } else {
-    assert.doesNotMatch(home, /<form\b/);
-  }
+  checkContactForm(home);
+  checkContactForm(contact);
 
   for (const id of ["main", "about", "capabilities", "quality", "projects", "contact"]) {
     assert.ok(home.includes(`id="${id}"`), id);
@@ -58,14 +72,14 @@ for (const language of ["en", "nl"]) {
   assert.match(home, /href="tel:\+31102239603"/);
   for (const slug of projectSlugs) {
     const suffix = `/projects/${slug}/`;
-    assert.ok(home.includes(`href="${basePath}${prefix}${suffix}"`), slug);
+    assert.ok(portfolio.includes(`href="${basePath}${prefix}${suffix}"`), slug);
     const project = checkPage(prefix + suffix, language, otherPrefix + suffix);
     if (slug === "archive") {
       assert.ok(project.includes('id="synres-almoco"'));
     }
     assert.doesNotMatch(project, /<form\b/);
     for (const section of ["projects", "contact"]) {
-      assert.ok(project.includes(`href="${basePath}${prefix}/#${section}"`), slug);
+      assert.ok(project.includes(`href="${basePath}${prefix}/${section}/"`), slug);
     }
   }
 }

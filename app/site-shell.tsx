@@ -11,10 +11,10 @@ const mainContentId = "main";
 
 export function siteMetadata(language: Language): Metadata {
   return {
-    title: { default: language === "nl" ? "BOSING — Energie-infrastructuur" : "BOSING — Energy infrastructure", template: "%s | BOSING" },
+    title: { default: language === "nl" ? "BOSING — Hoogspanningsstations en staalproductie" : "BOSING — Substation engineering and steel fabrication", template: "%s | BOSING" },
     description: language === "nl"
       ? "Engineering, staalproductie, levering en montage voor hoog- en middenspanningsstations en energie-infrastructuur."
-      : "BOSING provides engineering, manufacturing, supply and installation for high- and medium-voltage substations and energy infrastructure.",
+      : "BOSING provides engineering, steel fabrication, supply and installation for high- and medium-voltage substations.",
     robots: { index: false, follow: false },
   };
 }
@@ -34,10 +34,10 @@ export function SiteShell({ language, children }: Readonly<{ language: Language;
             <div className="header-links">
               <LanguageSwitcher language={language} />
               <nav aria-label={dutch ? "Hoofdmenu" : "Main"}>
-                <Link href={`${home}#about`}>{dutch ? "Over ons" : "About"}</Link>
+                <Link href={`${home}about/`}>{dutch ? "Over ons" : "About"}</Link>
                 <Link href={`${home}services/`}>{dutch ? "Diensten" : "Services"}</Link>
-                <Link href={`${home}#projects`}>{dutch ? "Projecten" : "Projects"}</Link>
-                <Link href={`${home}#contact`}>Contact</Link>
+                <Link href={`${home}projects/`}>{dutch ? "Projecten" : "Projects"}</Link>
+                <Link href={`${home}contact/`}>Contact</Link>
               </nav>
             </div>
           </div>
