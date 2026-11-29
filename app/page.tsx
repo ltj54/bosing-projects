@@ -19,9 +19,7 @@ const services = [
 ];
 
 export default function Home() {
-  const testRecipient = process.env.NODE_ENV === "development"
-    ? process.env.BOSING_FORMSUBMIT_TEST_RECIPIENT
-    : undefined;
+  const testRecipient = process.env.BOSING_FORMSUBMIT_TEST_RECIPIENT;
 
   return (
     <main id="main" tabIndex={-1}>
@@ -82,7 +80,7 @@ export default function Home() {
             <a className="text-link" href="mailto:info@bosing-bv.com">info@bosing-bv.com</a>
           </div>
           {testRecipient && (
-            <details className="contact-test">
+            <details className="contact-test" open>
               <summary>Test contact form</summary>
               <form
                 className="contact-form"

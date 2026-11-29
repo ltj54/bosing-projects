@@ -13,6 +13,8 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      BOSING_FORMSUBMIT_TEST_RECIPIENT: ${{ vars.BOSING_FORMSUBMIT_TEST_RECIPIENT }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
