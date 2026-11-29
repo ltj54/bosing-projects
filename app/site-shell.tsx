@@ -45,7 +45,7 @@ export function SiteShell({ language, children }: Readonly<{ language: Language;
         <main id={mainContentId} tabIndex={-1}>
           {children}
         </main>
-        <footer>
+        <footer className="site-footer">
           <div className="wrap foot">
             <address>
               <span>{dutch ? "Hoofdkantoor Nederland" : "Dutch head office"}</span>

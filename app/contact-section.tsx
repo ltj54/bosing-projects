@@ -13,7 +13,9 @@ export function ContactSection({ language }: Readonly<{ language: Language }>) {
         <div className="contact-line">
           <h2 id="contact-title">{copy.contact}</h2>
           <div className="contact-links">
-            <a className="text-link" href="mailto:info@bosing-bv.com">info@bosing-bv.com</a>
+            <a className="text-link contact-email" href="mailto:info@bosing-bv.com">
+              info@bosing-bv.com<span aria-hidden="true">→</span>
+            </a>
             <a className="text-link" href="tel:+31102239603">+31 10 223 9603</a>
             <a className="text-link" href="https://nl.linkedin.com/company/bosing-engineers-%26-consultants">{copy.linkedin}</a>
           </div>

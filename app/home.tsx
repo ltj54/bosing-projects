@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import krimpenInsulators from "./assets/krimpen-insulators.jpg";
 import krimpenSite from "./assets/krimpen-site.jpg";
 import krimpenSiteMobile from "./assets/krimpen-site-480.webp";
 import { ContactSection } from "./contact-section";
@@ -28,7 +29,9 @@ export function Home({ language }: Readonly<{ language: Language }>) {
           <div className="feature-summary">
             <p>{copy.intro}</p>
             <div className="hero-actions">
-              <Link className="text-link feature-cta" href={`${home}contact/`}>{copy.contact}</Link>
+              <Link className="text-link feature-cta" href={`${home}contact/`}>
+                {copy.contact}<span aria-hidden="true">→</span>
+              </Link>
               <Link className="text-link hero-case-link" href={`${projects}/krimpen/`}>{copy.readCase}</Link>
             </div>
           </div>
@@ -37,49 +40,59 @@ export function Home({ language }: Readonly<{ language: Language }>) {
 
       <section className="wrap section" id="capabilities" aria-labelledby="services-title">
         <h2 id="services-title">{services.title}</h2>
-        <dl className="services">
+        <ul className="services">
           {serviceIds.map((id) => {
             const area = services.areas[id];
             return (
-              <div key={id}>
-                <dt><Link className="text-link" href={`${home}services/#${id}`}>{area.title}</Link></dt>
-                <dd>{area.summary}</dd>
-              </div>
+              <li key={id}>
+                <Link className="service-card" href={`${home}services/#${id}`} aria-labelledby={`service-${id}`}>
+                  <span className="service-card-tile" aria-hidden="true">
+                    <span className="service-card-icon" data-service={id} />
+                  </span>
+                  <div className="service-card-copy">
+                    <h3 id={`service-${id}`}>{area.title}</h3>
+                    <p>{area.summary}</p>
+                  </div>
+                  <span className="service-card-arrow" aria-hidden="true">→</span>
+                </Link>
+              </li>
             );
           })}
-        </dl>
+        </ul>
       </section>
 
-      <section className="wrap section split" id="about" aria-labelledby="about-title">
-        <h2 id="about-title">{copy.about}</h2>
-        <div className="about-copy">
-          <p>{copy.history}</p>
-          <Link className="text-link" href={`${home}about/`}>{copy.aboutLink}</Link>
+      <div className="company-band">
+        <div className="wrap section company-details">
+          <section className="home-about" id="about" aria-labelledby="about-title">
+            <h2 id="about-title">{copy.about}</h2>
+            <p>{copy.history}</p>
+            <Link className="text-link" href={`${home}about/`}>{copy.aboutLink}</Link>
+          </section>
+          <section className="home-quality" id="quality" aria-labelledby="quality-title">
+            <h2 id="quality-title">{copy.quality}</h2>
+            <p>{copy.qualityIntro}</p>
+            <Link className="text-link" href={`${home}about/#quality`}>{copy.qualityLink}</Link>
+          </section>
         </div>
-      </section>
+      </div>
 
-      <section className="wrap section split" id="quality" aria-labelledby="quality-title">
-        <h2 id="quality-title">{copy.quality}</h2>
-        <div className="case-copy">
-          <p>{copy.qualityIntro}</p>
-          <Link className="text-link" href={`${home}about/#quality`}>{copy.qualityLink}</Link>
-        </div>
-      </section>
-
-      <section className="project-intro" id="projects" aria-labelledby="projects-title">
-        <div className="wrap section split">
-          <div>
-            <h2 id="projects-title">{copy.projectsTitle}</h2>
-            <Link className="text-link" href={`${projects}/`}>{copy.allProjects}</Link>
+      <section className="wrap section" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">{copy.projectsTitle}</h2>
+        <div className="home-projects split">
+          <Image className="home-project-photo" src={krimpenInsulators} alt={copy.projectsPhotoAlt} />
+          <div className="home-project-references">
+            <ul className="project-list">
+              {copy.projects.slice(0, 2).map(([slug, title, detail]) => (
+                <li key={slug}>
+                  <Link className="text-link" href={`${projects}/${slug}/`}>{title}</Link>
+                  <p>{detail}</p>
+                </li>
+              ))}
+            </ul>
+            <Link className="text-link projects-overview-link" href={`${projects}/`}>
+              {copy.allProjects}<span aria-hidden="true">→</span>
+            </Link>
           </div>
-          <ul className="project-list">
-            {copy.projects.slice(0, 2).map(([slug, title, detail]) => (
-              <li key={slug}>
-                <Link className="text-link" href={`${projects}/${slug}/`}>{title}</Link>
-                <p>{detail}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
