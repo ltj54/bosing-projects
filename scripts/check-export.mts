@@ -1,38 +1,59 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 
-const home = readFileSync("out/index.html", "utf8");
-const middenmeer = readFileSync("out/projects/middenmeer/index.html", "utf8");
-const krimpen = readFileSync("out/projects/krimpen/index.html", "utf8");
+const basePath = "/bosing-projects";
+const projectSlugs = ["middenmeer", "krimpen", "vlaardingen", "antwerp", "archive"];
 const testRecipient = process.env.BOSING_FORMSUBMIT_TEST_RECIPIENT;
-for (const html of [home, middenmeer, krimpen]) {
+
+function checkPage(path: string, language: string, otherPath: string) {
+  const html = readFileSync(`out${path}index.html`, "utf8");
   assert.match(html, /name="robots" content="noindex, nofollow"/);
-  assert.match(html, /<html lang="en"/);
+  assert.match(html, /href="#main"/);
+  assert.match(html, /<main id="main" tabindex="-1">/i);
+  assert.equal(Array.from(html.matchAll(/<main\b/g)).length, 1, path);
+  assert.ok(html.includes(`<html lang="${language}"`), path);
   assert.match(html, /<link rel="icon" href="\/bosing-projects\/favicon\.ico(?:\?[^"]*)?"/);
   assert.match(html, /<link rel="stylesheet" href="\/bosing-projects\/_next\//);
+  assert.ok(html.includes(`href="${basePath}${otherPath}"`), path);
+  assert.match(html, /KvK 61162124/);
   for (const [, asset] of html.matchAll(/(?:href|src)="\/bosing-projects\/(_next\/[^"]+)"/g)) {
     assert.ok(existsSync(`out/${asset.split("?")[0]}`), asset);
   }
+  return html;
 }
-if (testRecipient) {
-  const form = /<form\b[^>]*\baction="([^"]+)"[^>]*\bmethod="post"/i.exec(home);
-  assert.equal(form?.[1], `https://formsubmit.co/${testRecipient}`, "preview form destination");
-  assert.match(home, /<details\b[^>]*\bopen=""[^>]*><summary>Test contact form<\/summary>/);
-} else {
-  assert.doesNotMatch(home, /<form\b/);
-}
+
 assert.ok(existsSync("out/favicon.ico"), "favicon.ico");
-const mobilePhoto = /srcSet="\/bosing-projects\/(_next\/static\/media\/krimpen-site-480[^"]*\.webp)"/i.exec(home);
-assert.ok(mobilePhoto && existsSync(`out/${mobilePhoto[1]}`), "mobile Krimpen photo");
-for (const id of ["main", "capabilities", "projects", "contact"]) {
-  assert.ok(home.includes(`id="${id}"`), id);
+for (const language of ["en", "nl"]) {
+  const prefix = language === "nl" ? "/nl" : "";
+  const otherPrefix = language === "nl" ? "" : "/nl";
+  const home = checkPage(`${prefix}/`, language, `${otherPrefix}/`);
+  const mobilePhoto = /srcSet="\/bosing-projects\/(_next\/static\/media\/krimpen-site-480[^"]*\.webp)"/i.exec(home);
+  assert.ok(mobilePhoto && existsSync(`out/${mobilePhoto[1]}`), "mobile Krimpen photo");
+
+  if (testRecipient) {
+    const form = /<form\b[^>]*\baction="([^"]+)"[^>]*\bmethod="post"/i.exec(home);
+    assert.equal(form?.[1], `https://formsubmit.co/${testRecipient}`, "preview form destination");
+    assert.match(home, /<details\b[^>]*\bopen=""[^>]*><summary>/);
+    for (const name of ["company", "phone"]) {
+      assert.ok(home.includes(`name="${name}"`), name);
+    }
+  } else {
+    assert.doesNotMatch(home, /<form\b/);
+  }
+
+  for (const id of ["main", "about", "capabilities", "quality", "projects", "contact"]) {
+    assert.ok(home.includes(`id="${id}"`), id);
+  }
+  assert.match(home, /href="mailto:info@bosing-bv\.com"/);
+  assert.match(home, /href="tel:\+31102239603"/);
+  for (const slug of projectSlugs) {
+    const suffix = `/projects/${slug}/`;
+    assert.ok(home.includes(`href="${basePath}${prefix}${suffix}"`), slug);
+    const project = checkPage(prefix + suffix, language, otherPrefix + suffix);
+    assert.doesNotMatch(project, /<form\b/);
+    for (const section of ["projects", "contact"]) {
+      assert.ok(project.includes(`href="${basePath}${prefix}/#${section}"`), slug);
+    }
+  }
 }
-assert.match(home, /href="\/bosing-projects\/projects\/middenmeer\/"/);
-assert.match(home, /href="\/bosing-projects\/projects\/krimpen\/"/);
-assert.match(home, /href="mailto:info@bosing-bv\.com"/);
-for (const html of [middenmeer, krimpen]) {
-  assert.doesNotMatch(html, /<form\b/);
-  assert.match(html, /href="\/bosing-projects\/#projects"/);
-  assert.match(html, /href="\/bosing-projects\/#contact"/);
-}
-console.log("All pages, paths, static assets, links, and robots metadata passed.");
+console.log("English and Dutch pages, routes, static assets, links, and form configuration passed.");
