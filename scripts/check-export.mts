@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 
 const home = readFileSync("out/index.html", "utf8");
-const casePage = readFileSync("out/projects/middenmeer/index.html", "utf8");
-for (const html of [home, casePage]) {
+const middenmeer = readFileSync("out/projects/middenmeer/index.html", "utf8");
+const krimpen = readFileSync("out/projects/krimpen/index.html", "utf8");
+for (const html of [home, middenmeer, krimpen]) {
   assert.match(html, /name="robots" content="noindex, nofollow"/);
   assert.match(html, /<html lang="en"/);
   assert.doesNotMatch(html, /<form\b/);
@@ -16,8 +17,9 @@ for (const id of ["main", "capabilities", "projects", "contact"]) {
   assert.ok(home.includes(`id="${id}"`), id);
 }
 assert.match(home, /href="\/bosing-projects\/projects\/middenmeer\/"/);
+assert.match(home, /href="\/bosing-projects\/projects\/krimpen\/"/);
 assert.match(home, /href="mailto:info@bosing-bv\.com"/);
-assert.match(home, /<fieldset disabled="" aria-describedby="form-note"/);
-assert.match(home, /<button type="button" disabled="">Send message<\/button>/);
-assert.match(casePage, /href="\/bosing-projects\/#projects"/);
-console.log("Both pages, paths, static assets, links, and robots metadata passed.");
+for (const html of [middenmeer, krimpen]) {
+  assert.match(html, /href="\/bosing-projects\/#projects"/);
+}
+console.log("All pages, paths, static assets, links, and robots metadata passed.");

@@ -5,23 +5,29 @@ export const metadata: Metadata = { title: "Middenmeer 150/20 kV substation" };
 
 export default function Middenmeer() {
   return (
-    <main id="main">
-      <section className="hero">
-        <div className="wrap case-head">
-          <Link className="back" href="/#projects">← Selected work</Link>
-          <p className="eyebrow"><span className="signal" /> Project case · The Netherlands</p>
-          <h1>Middenmeer<br className="wide-break" /> 150/20 kV substation</h1>
-          <p className="lede">A closer look at BOSING’s design contribution and coordination role in this substation project.</p>
+    <main id="main" tabIndex={-1}>
+      <section className="project-intro" aria-labelledby="case-title">
+        <div className="wrap section">
+          <Link className="text-link back" href="/#projects">Back to projects</Link>
+          <p className="location">North Holland, Netherlands</p>
+          <h1 id="case-title">Middenmeer<br />150/20 kV substation</h1>
+          <p className="lede">
+            The new substation was built to accommodate more wind generation in the Wieringermeer.
+          </p>
         </div>
       </section>
-      <section className="wrap section case-layout" aria-labelledby="case-title">
-        <div><p className="eyebrow">Scope of work</p><h2 id="case-title">BOSING’s contribution</h2><p>The scope included primary design and its interfaces, steelwork design, and coordination of inspections at the factory acceptance testing stage.</p></div>
-        <dl className="facts">
-          <div><dt>Location</dt><dd>Middenmeer, The Netherlands</dd></div>
-          <div><dt>Voltage</dt><dd>150/20 kV</dd></div>
-          <div><dt>Role shown</dt><dd>Engineering and inspection coordination</dd></div>
-        </dl>
-        <a className="text-link" href="https://bosing-bv.net/en/projects-all/144-150kv-station-e">Reference on the current BOSING website <span aria-hidden="true">↗</span></a>
+
+      <section className="wrap section split" aria-labelledby="scope-title">
+        <h2 id="scope-title">BOSING’s scope</h2>
+        <div className="case-copy">
+          <p>
+            BOSING designed the high-voltage equipment layout, the connections between components and the steel structures that support them. The team used building information modelling (BIM) and systems engineering to review and validate the design with the client.
+          </p>
+          <p>
+            BOSING also set up and coordinated factory acceptance inspections for bare and galvanized steel structures.
+          </p>
+          <a className="text-link" href="https://bosing-bv.net/en/projects-all/144-150kv-station-e">Original project description on BOSING’s website</a>
+        </div>
       </section>
     </main>
   );
