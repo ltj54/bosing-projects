@@ -8,11 +8,13 @@ for (const html of [home, middenmeer, krimpen]) {
   assert.match(html, /name="robots" content="noindex, nofollow"/);
   assert.match(html, /<html lang="en"/);
   assert.doesNotMatch(html, /<form\b/);
+  assert.match(html, /<link rel="icon" href="\/bosing-projects\/favicon\.ico(?:\?[^"]*)?"/);
   assert.match(html, /<link rel="stylesheet" href="\/bosing-projects\/_next\//);
   for (const [, asset] of html.matchAll(/(?:href|src)="\/bosing-projects\/(_next\/[^"]+)"/g)) {
     assert.ok(existsSync(`out/${asset.split("?")[0]}`), asset);
   }
 }
+assert.ok(existsSync("out/favicon.ico"), "favicon.ico");
 for (const id of ["main", "capabilities", "projects", "contact"]) {
   assert.ok(home.includes(`id="${id}"`), id);
 }
