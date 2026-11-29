@@ -15,6 +15,8 @@ for (const html of [home, middenmeer, krimpen]) {
   }
 }
 assert.ok(existsSync("out/favicon.ico"), "favicon.ico");
+const mobilePhoto = /srcSet="\/bosing-projects\/(_next\/static\/media\/krimpen-site-480[^"]*\.webp)"/i.exec(home);
+assert.ok(mobilePhoto && existsSync(`out/${mobilePhoto[1]}`), "mobile Krimpen photo");
 for (const id of ["main", "capabilities", "projects", "contact"]) {
   assert.ok(home.includes(`id="${id}"`), id);
 }
@@ -23,5 +25,6 @@ assert.match(home, /href="\/bosing-projects\/projects\/krimpen\/"/);
 assert.match(home, /href="mailto:info@bosing-bv\.com"/);
 for (const html of [middenmeer, krimpen]) {
   assert.match(html, /href="\/bosing-projects\/#projects"/);
+  assert.match(html, /href="\/bosing-projects\/#contact"/);
 }
 console.log("All pages, paths, static assets, links, and robots metadata passed.");

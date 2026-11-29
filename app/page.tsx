@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import krimpenSite from "./assets/krimpen-site.jpg";
+import krimpenSiteMobile from "./assets/krimpen-site-480.webp";
 
 const services = [
   {
@@ -26,33 +27,28 @@ export default function Home() {
     <main id="main" tabIndex={-1}>
       <section className="project-intro" aria-labelledby="intro-title">
         <div className="wrap project-layout">
-          <div>
-            <h1 id="intro-title">Substations and energy infrastructure</h1>
-            <p className="lede">
-              BOSING brings engineering, manufacturing, supply and installation together for grid operators and EPC contractors working on high- and medium-voltage infrastructure.
-            </p>
-            <a className="text-link" href="#capabilities">See what BOSING delivers</a>
-          </div>
+          <h1 id="intro-title">Krimpen 150&nbsp;kV substation</h1>
           <figure className="feature-photo">
-            <Image
-              className="project-photo"
-              src={krimpenSite}
-              alt="A BOSING employee walking between rows of steel structures"
-              loading="eager"
-              fetchPriority="high"
-            />
-            <figcaption>
-              <Link className="text-link" href="/projects/krimpen/">Krimpen 150&nbsp;kV substation, Netherlands</Link>
-            </figcaption>
+            <picture>
+              <source media="(max-width: 32rem)" srcSet={krimpenSiteMobile.src} type="image/webp" />
+              <Image
+                className="project-photo"
+                src={krimpenSite}
+                alt="A BOSING employee walking between rows of steel structures at Krimpen"
+                fetchPriority="high"
+              />
+            </picture>
+            <figcaption>BOSING designed the primary electrical installations and supporting steelwork for TenneT’s substation in Krimpen, Netherlands.</figcaption>
           </figure>
+          <div className="feature-summary">
+            <p>BOSING provides engineering, manufacturing, supply and installation for European grid operators and EPC contractors.</p>
+            <Link className="text-link" href="/projects/krimpen/">Read the Krimpen case study</Link>
+          </div>
         </div>
       </section>
 
-      <section className="wrap section split" id="capabilities" aria-labelledby="services-title">
-        <div>
-          <h2 id="services-title">Services</h2>
-          <p className="section-intro">BOSING can take on a defined work package or coordinate a combined scope from design through installation.</p>
-        </div>
+      <section className="wrap section" id="capabilities" aria-labelledby="services-title">
+        <h2 id="services-title">Services</h2>
         <dl className="services">
           {services.map(({ title, detail }) => (
             <div key={title}>
@@ -65,14 +61,11 @@ export default function Home() {
 
       <section className="project-intro" id="projects" aria-labelledby="projects-title">
         <div className="wrap section split">
-          <div>
-            <h2 id="projects-title">Projects</h2>
-            <p className="section-intro">BOSING works in the Netherlands, Luxembourg and Norway.</p>
-          </div>
+          <h2 id="projects-title">Projects in the Netherlands</h2>
           <ul className="project-list">
             <li>
               <Link className="text-link" href="/projects/krimpen/">Krimpen 150&nbsp;kV substation</Link>
-              <p>Primary electrical design and supporting steelwork for the replacement of a TenneT substation in South Holland.</p>
+              <p>Design of primary electrical installations and supporting steelwork for TenneT in South Holland.</p>
             </li>
             <li>
               <Link className="text-link" href="/projects/middenmeer/">Middenmeer 150/20&nbsp;kV substation</Link>
@@ -83,11 +76,14 @@ export default function Home() {
       </section>
 
       <section className="contact" id="contact" aria-labelledby="contact-title">
-        <div className="wrap section split">
-          <h2 id="contact-title">Discuss a project</h2>
-          <div>
-            <p>Tell us where your project is, what phase it’s in and what you need help with.</p>
-            {testRecipient ? (
+        <div className="wrap contact-inner">
+          <div className="contact-line">
+            <h2 id="contact-title">Discuss a project</h2>
+            <a className="text-link" href="mailto:info@bosing-bv.com">info@bosing-bv.com</a>
+          </div>
+          {testRecipient && (
+            <details className="contact-test">
+              <summary>Test contact form</summary>
               <form
                 className="contact-form"
                 action={`https://formsubmit.co/${testRecipient}`}
@@ -110,10 +106,8 @@ export default function Home() {
                 </label>
                 <button type="submit">Send test message</button>
               </form>
-            ) : (
-              <a className="text-link" href="mailto:info@bosing-bv.com">info@bosing-bv.com</a>
-            )}
-          </div>
+            </details>
+          )}
         </div>
       </section>
     </main>
