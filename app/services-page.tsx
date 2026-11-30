@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContactLink } from "./contact-dialog";
 import { serviceCopy, serviceIds } from "./service-copy";
 import type { Language } from "./site-shell";
 
@@ -31,7 +32,7 @@ export function ServicesPage({ language }: Readonly<{ language: Language }>) {
             </section>
           );
         })}
-        <Link className="text-link service-contact" href={`${home}contact/`}>{copy.contact}</Link>
+        <ContactLink className="text-link service-contact" href={`${home}contact/`}>{copy.contact}</ContactLink>
       </div>
     </>
   );

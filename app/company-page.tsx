@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ContactLink } from "./contact-dialog";
 import { companyCopy, nciRegisterUrl, vcaRegisterUrl } from "./company-copy";
 import type { Language } from "./site-shell";
 
@@ -55,7 +55,7 @@ export function CompanyPage({ language }: Readonly<{ language: Language }>) {
             </dl>
           </div>
         </div>
-        <Link className="text-link service-contact" href={`${home}contact/`}>{copy.contact}</Link>
+        <ContactLink className="text-link service-contact" href={`${home}contact/`}>{copy.contact}</ContactLink>
       </section>
     </>
   );

@@ -3,7 +3,8 @@ import Link from "next/link";
 import krimpenInsulators from "./assets/krimpen-insulators.jpg";
 import krimpenSite from "./assets/krimpen-site.jpg";
 import krimpenSiteMobile from "./assets/krimpen-site-480.webp";
-import { ContactSection } from "./contact-section";
+import { ContactLink } from "./contact-dialog";
+import { ContactPrompt } from "./contact-section";
 import { homeCopy } from "./home-copy";
 import { serviceCopy, serviceIds } from "./service-copy";
 import type { Language } from "./site-shell";
@@ -29,9 +30,9 @@ export function Home({ language }: Readonly<{ language: Language }>) {
           <div className="feature-summary">
             <p>{copy.intro}</p>
             <div className="hero-actions">
-              <Link className="text-link feature-cta" href={`${home}contact/`}>
+              <ContactLink className="text-link feature-cta" href={`${home}contact/`}>
                 {copy.contact}<span aria-hidden="true">→</span>
-              </Link>
+              </ContactLink>
               <Link className="text-link hero-case-link" href={`${projects}/krimpen/`}>{copy.readCase}</Link>
             </div>
           </div>
@@ -96,7 +97,7 @@ export function Home({ language }: Readonly<{ language: Language }>) {
         </div>
       </section>
 
-      <ContactSection language={language} />
+      <ContactPrompt language={language} />
     </>
   );
 }

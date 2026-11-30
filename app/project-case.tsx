@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import { ContactLink } from "./contact-dialog";
 import type { Language } from "./site-shell";
 
 type ProjectCaseProps = Readonly<{
@@ -39,7 +40,7 @@ export function ProjectCase({ title, location, facts, assignment, responsibility
           <p>{responsibility}</p>
           <h2>{dutch ? "Wat BOSING heeft geleverd" : "What BOSING delivered"}</h2>
           <p>{delivered}</p>
-          <Link className="text-link" href={`${home}contact/`}>{dutch ? "Bespreek uw project" : "Discuss a project"}</Link>
+          <ContactLink className="text-link" href={`${home}contact/`}>{dutch ? "Bespreek uw project" : "Discuss a project"}</ContactLink>
         </div>
         {photo && <Image className="project-photo" src={photo.src} alt={photo.alt} />}
       </div>

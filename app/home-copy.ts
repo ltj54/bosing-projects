@@ -25,7 +25,10 @@ export const homeCopy = {
       ["antwerp", "Antwerp refinery switchgear stations", "Equipment support design, workshop drawings and material lists for two switchgear stations in Belgium."],
     ],
     contact: "Discuss a project",
+    openContact: "Open contact options",
+    closeContact: "Close contact window",
     linkedin: "BOSING on LinkedIn",
+    facebook: "BOSING on Facebook",
     form: ["Test contact form", "Preview only. Use sample details to test delivery.", "Name", "Email", "Company name (optional)", "Phone number (optional)", "Message", "Send test message"],
   },
   nl: {
@@ -54,7 +57,10 @@ export const homeCopy = {
       ["antwerp", "Schakelstations raffinaderij Antwerpen", "Ontwerp van ondersteuningen, werkplaatstekeningen en materiaallijsten voor twee schakelstations in België."],
     ],
     contact: "Bespreek uw project",
+    openContact: "Bekijk contactopties",
+    closeContact: "Sluit het contactvenster",
     linkedin: "BOSING op LinkedIn",
+    facebook: "BOSING op Facebook",
     form: ["Contactformulier testen", "Alleen voor deze preview. Gebruik fictieve gegevens.", "Naam", "E-mail", "Bedrijfsnaam (optioneel)", "Telefoonnummer (optioneel)", "Bericht", "Verstuur testbericht"],
   },
 } as const;

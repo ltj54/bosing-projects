@@ -18,6 +18,14 @@ function checkPage(path: string, language: string, otherPath: string) {
   assert.match(html, /<link rel="stylesheet" href="\/bosing-projects\/_next\//);
   assert.ok(html.includes(`href="${basePath}${otherPath}"`), path);
   assert.match(html, /KvK 61162124/);
+  const contactDialog = /<dialog\b[^>]*id="contact-dialog"[^>]*>([\s\S]*?)<\/dialog>/.exec(html)?.[1];
+  assert.ok(contactDialog, `contact dialog on ${path}`);
+  assert.match(contactDialog, /href="mailto:info@bosing-bv\.com"/);
+  assert.match(contactDialog, /href="tel:\+31102239603"/);
+  assert.ok(contactDialog.includes('href="https://www.linkedin.com/company/bosing-engineers-%26-consultants/"'));
+  assert.ok(contactDialog.includes('href="https://www.facebook.com/people/Bosing/100063630910390/"'));
+  checkContactForm(contactDialog);
+  assert.doesNotMatch(html.replace(contactDialog, ""), /<form\b/);
   for (const [, asset] of html.matchAll(/(?:href|src)="\/bosing-projects\/(_next\/[^"]+)"/g)) {
     assert.ok(existsSync(`out/${asset.split("?")[0]}`), asset);
   }
@@ -48,7 +56,7 @@ for (const language of ["en", "nl"]) {
   const services = checkPage(`${prefix}/services/`, language, `${otherPrefix}/services/`);
   assert.ok(services.includes(`href="${basePath}${prefix}/contact/"`));
   assert.ok(services.includes(`href="${basePath}${prefix}/projects/archive/#synres-almoco"`));
-  assert.ok(home.includes(`class="text-link feature-cta" href="${basePath}${prefix}/contact/"`));
+  assert.ok(home.includes(`class="text-link feature-cta" aria-haspopup="dialog" href="${basePath}${prefix}/contact/"`));
   assert.ok(home.includes(`href="${basePath}${prefix}/about/#quality"`));
   assert.ok(about.includes('id="quality"'));
   assert.match(about, /04189148/);
@@ -62,14 +70,9 @@ for (const language of ["en", "nl"]) {
   const mobilePhoto = /srcSet="\/bosing-projects\/(_next\/static\/media\/krimpen-site-480[^"]*\.webp)"/i.exec(home);
   assert.ok(mobilePhoto && existsSync(`out/${mobilePhoto[1]}`), "mobile Krimpen photo");
 
-  checkContactForm(home);
-  checkContactForm(contact);
-
   for (const id of ["main", "about", "capabilities", "quality", "projects", "contact"]) {
     assert.ok(home.includes(`id="${id}"`), id);
   }
-  assert.match(home, /href="mailto:info@bosing-bv\.com"/);
-  assert.match(home, /href="tel:\+31102239603"/);
   for (const slug of projectSlugs) {
     const suffix = `/projects/${slug}/`;
     assert.ok(portfolio.includes(`href="${basePath}${prefix}${suffix}"`), slug);
@@ -77,7 +80,6 @@ for (const language of ["en", "nl"]) {
     if (slug === "archive") {
       assert.ok(project.includes('id="synres-almoco"'));
     }
-    assert.doesNotMatch(project, /<form\b/);
     for (const section of ["projects", "contact"]) {
       assert.ok(project.includes(`href="${basePath}${prefix}/${section}/"`), slug);
     }

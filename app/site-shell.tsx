@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import bosingLogo from "./assets/bosing-logo-grey.png";
+import { ContactLink } from "./contact-dialog";
+import { ContactPopup } from "./contact-section";
 import { LanguageSwitcher } from "./language-switcher";
 import "./globals.css";
 
@@ -37,7 +39,7 @@ export function SiteShell({ language, children }: Readonly<{ language: Language;
                 <Link href={`${home}about/`}>{dutch ? "Over ons" : "About"}</Link>
                 <Link href={`${home}services/`}>{dutch ? "Diensten" : "Services"}</Link>
                 <Link href={`${home}projects/`}>{dutch ? "Projecten" : "Projects"}</Link>
-                <Link href={`${home}contact/`}>Contact</Link>
+                <ContactLink href={`${home}contact/`}>Contact</ContactLink>
               </nav>
             </div>
           </div>
@@ -61,6 +63,7 @@ export function SiteShell({ language, children }: Readonly<{ language: Language;
             <span>{dutch ? "Websiteconcept ter beoordeling" : "Website concept for review"}</span>
           </div>
         </footer>
+        <ContactPopup language={language} />
       </body>
     </html>
   );

@@ -485,8 +485,9 @@ h2 { font-size: clamp(1.85rem, 3.6vw, 3.25rem); }
 .contact-line h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
 .contact .text-link { color: var(--electric); }
 .contact-links { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; align-items: center; }
+.contact-inner > .contact-links { margin-top: .85rem; }
 
-.contact .contact-email {
+.contact :is(.contact-email, .contact-button) {
   gap: .6rem;
   padding-inline: .8rem;
   border-radius: .2rem;
@@ -494,17 +495,78 @@ h2 { font-size: clamp(1.85rem, 3.6vw, 3.25rem); }
   color: var(--navy);
 }
 
-.contact-email:hover { background: #a1efff; }
-.contact-email:focus-visible { outline-color: var(--electric); }
+.contact :is(.contact-email, .contact-button):hover { background: #a1efff; }
+.contact :is(.contact-email, .contact-button):focus-visible { outline-color: var(--electric); }
 
-.contact-test { margin-top: .75rem; }
+.contact-socials { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.contact-social,
+.contact-close {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid #76bedf80;
+  border-radius: .25rem;
+  background: var(--navy);
+  color: var(--light-ink);
+}
+
+.contact-social:hover,
+.contact-close:hover { background: #214c64; color: var(--electric); }
+
+.contact-close { cursor: pointer; font: 1.6rem/1 "Segoe UI", system-ui, sans-serif; }
+.contact-close:focus-visible { outline: 3px solid var(--electric); outline-offset: 3px; }
+
+html:has(.contact-dialog[open]) { overflow: hidden; }
+
+.contact-dialog {
+  --dialog-padding: clamp(.9rem, 4vw, 2rem);
+  inline-size: min(100% - 1.5rem, 42rem);
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 1.5rem);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #5b8aa3;
+  border-block-start: 3px solid var(--electric);
+  border-radius: .4rem;
+  box-shadow: 0 1.25rem 4rem #0009;
+}
+
+.contact-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.contact-dialog::backdrop { background: #080f1ace; }
+
+.contact-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: 1rem var(--dialog-padding);
+  border-bottom: 1px solid #76bedf55;
+}
+
+.contact-dialog-head h2 { font-size: clamp(1.5rem, 4vw, 2.15rem); }
+.contact-dialog-head button { flex-shrink: 0; }
+
+.contact-dialog-body {
+  padding: 1rem var(--dialog-padding) 1.35rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.contact-test {
+  margin-top: 1rem;
+  padding-top: .85rem;
+  border-top: 1px solid #76bedf55;
+}
 .contact-test summary { width: fit-content; cursor: pointer; }
 
 .contact-form {
   display: grid;
-  gap: .85rem;
-  max-width: 34rem;
-  margin-top: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem 1rem;
+  margin-top: .65rem;
 }
 
 .contact-form label {
@@ -515,6 +577,7 @@ h2 { font-size: clamp(1.85rem, 3.6vw, 3.25rem); }
 .contact-form input,
 .contact-form textarea,
 .contact-form button {
+  min-width: 0;
   min-height: 44px;
   border: 1px solid var(--line);
   border-radius: .25rem;
@@ -524,6 +587,7 @@ h2 { font-size: clamp(1.85rem, 3.6vw, 3.25rem); }
   font: inherit;
 }
 
+.contact-form :is(p, label:has(textarea), button) { grid-column: 1 / -1; }
 .contact-form textarea { resize: vertical; }
 .contact-form button { justify-self: start; background: var(--electric); border-color: transparent; font-weight: 700; cursor: pointer; }
 .contact-form button:hover { background: #a1efff; }
@@ -588,6 +652,7 @@ h2 { font-size: clamp(1.85rem, 3.6vw, 3.25rem); }
 @media (max-width: 34rem) {
   :root { --head-height: 6.5rem; }
   #projects-title { font-size: clamp(1.5rem, 7.4vw, 1.85rem); }
+  .contact-form { grid-template-columns: minmax(0, 1fr); }
   .head {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
