@@ -24,11 +24,11 @@ export const serviceCopy = {
         summary: "In-house steel fabrication and supply of supports for electrical equipment and cable systems.",
         details: [
           "Fabrication in BOSING’s workshop of more than 800 m², with cutting, drilling, milling and welding facilities.",
-          "Custom steel structures and equipment supports, with fabrication based on workshop drawings and material lists.",
+          "Custom steel structures and equipment supports, including prefabrication to workshop drawings where agreed.",
           "Coordination of factory acceptance inspections where included in the scope.",
         ],
-        project: "middenmeer/",
-        projectLabel: "Factory inspection coordination at Middenmeer",
+        project: "oirschot/",
+        projectLabel: "Steel fabrication and installation at Oirschot",
       },
       installation: {
         title: "On-site installation",
@@ -38,8 +38,8 @@ export const serviceCopy = {
           "Planning of installation activities and coordination with the client and the other contractors involved.",
           "Site execution can be combined with engineering and fabrication when the project calls for it.",
         ],
-        project: "vlaardingen/",
-        projectLabel: "Engineering and construction in Vlaardingen",
+        project: "capelle/",
+        projectLabel: "Temporary switchgear installation at Capelle",
       },
       "project-management": {
         title: "Project & cost management",
@@ -77,11 +77,11 @@ export const serviceCopy = {
         summary: "Staalproductie in eigen werkplaats en levering van ondersteuningen voor elektrische apparatuur en kabelsystemen.",
         details: [
           "Productie in de BOSING-werkplaats van ruim 800 m², met faciliteiten voor snijden, boren, frezen en lassen.",
-          "Staalconstructies en apparatuursteunen op maat, geproduceerd op basis van werkplaatstekeningen en materiaallijsten.",
+          "Staalconstructies en apparatuursteunen op maat, inclusief prefabricage volgens werkplaatstekeningen waar afgesproken.",
           "Coördinatie van fabrieksacceptatie-inspecties als die deel uitmaken van de opdracht.",
         ],
-        project: "middenmeer/",
-        projectLabel: "Coördinatie van fabrieksinspecties in Middenmeer",
+        project: "oirschot/",
+        projectLabel: "Staalproductie en montage in Oirschot",
       },
       installation: {
         title: "Montage op locatie",
@@ -91,8 +91,8 @@ export const serviceCopy = {
           "Planning van montagewerkzaamheden en afstemming met de opdrachtgever en de betrokken aannemers.",
           "Uitvoering op locatie kan worden gecombineerd met engineering en productie als het project daarom vraagt.",
         ],
-        project: "vlaardingen/",
-        projectLabel: "Engineering en uitvoering in Vlaardingen",
+        project: "capelle/",
+        projectLabel: "Montage van een tijdelijke schakelinstallatie in Capelle",
       },
       "project-management": {
         title: "Project- en kostenbeheersing",

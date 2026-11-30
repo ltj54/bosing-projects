@@ -8,12 +8,19 @@ import { ContactPrompt } from "./contact-section";
 import { homeCopy } from "./home-copy";
 import { serviceCopy, serviceIds } from "./service-copy";
 import type { Language } from "./site-shell";
+import { substationReferences } from "./substation-references";
 
 export function Home({ language }: Readonly<{ language: Language }>) {
   const copy = homeCopy[language];
   const services = serviceCopy[language];
   const home = language === "nl" ? "/nl/" : "/";
   const projects = `${home}projects`;
+  const { oirschot, limburg } = substationReferences[language];
+  const featuredProjects = [
+    ["oirschot", oirschot.title, oirschot.summary],
+    ...copy.projects.slice(0, 2),
+    ["limburg", limburg.title, limburg.summary],
+  ];
 
   return (
     <>
@@ -83,7 +90,7 @@ export function Home({ language }: Readonly<{ language: Language }>) {
           <Image className="home-project-photo" src={krimpenInsulators} alt={copy.projectsPhotoAlt} />
           <div className="home-project-references">
             <ul className="project-list">
-              {copy.projects.slice(0, 2).map(([slug, title, detail]) => (
+              {featuredProjects.map(([slug, title, detail]) => (
                 <li key={slug}>
                   <Link className="text-link" href={`${projects}/${slug}/`}>{title}</Link>
                   <p>{detail}</p>

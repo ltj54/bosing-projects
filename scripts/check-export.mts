@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 
 const basePath = "/bosing-projects";
-const projectSlugs = ["middenmeer", "krimpen", "vlaardingen", "antwerp", "archive"];
+const projectSlugs = ["middenmeer", "krimpen", "limburg", "rozenburg-zuid", "oirschot", "capelle", "vlaardingen", "antwerp", "archive"];
 const serviceIds = ["engineering", "manufacturing", "installation", "project-management"];
 const testRecipient = process.env.BOSING_FORMSUBMIT_TEST_RECIPIENT;
 
@@ -58,6 +58,8 @@ for (const language of ["en", "nl"]) {
   assert.ok(services.includes(`href="${basePath}${prefix}/projects/archive/#synres-almoco"`));
   assert.ok(home.includes(`class="text-link feature-cta" aria-haspopup="dialog" href="${basePath}${prefix}/contact/"`));
   assert.ok(home.includes(`href="${basePath}${prefix}/about/#quality"`));
+  assert.ok(home.includes(`href="${basePath}${prefix}/projects/limburg/"`));
+  assert.ok(home.includes(`href="${basePath}${prefix}/projects/oirschot/"`));
   assert.ok(about.includes('id="quality"'));
   assert.match(about, /04189148/);
   assert.match(about, /08050109/);

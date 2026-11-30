@@ -1,12 +1,14 @@
 # BOSING website concept
 
-Bilingual concept with company, services, project and contact pages. The portfolio includes case studies for Krimpen, Middenmeer, Vlaardingen and Antwerp, plus an industrial and marine project archive. English is the default and Dutch is under `/nl/`. Pages are marked `noindex`.
+Bilingual concept with company, services, project and contact pages. The portfolio includes Oirschot, Capelle and other substation references, plus an industrial and marine project archive. English is the default and Dutch is under `/nl/`. Pages are marked `noindex`.
 
 The local preview uses the [grey BOSING logo](https://bosing-bv.net/images/design/bosing_grey.png) and two photos from BOSING's existing website ([Krimpen site](https://bosing-bv.net/images/news/tennet-krimpen-5.jpg), [insulators](https://bosing-bv.net/images/news/tennet-krimpen-6.jpg)). Confirm approval before committing or publishing these assets.
 
 ## Run locally
 
 Use Node.js 24 and run `npm ci`, then press **Start bosing-projects** in the IDE or use `npm run dev`. Open [the preview](http://127.0.0.1:3112/bosing-projects/).
+
+Running `npm run dev` again reports the same preview URL when this workspace already has a server on port 3112. If another application is using the port, the command reports the conflict and exits.
 
 To show the test form in the contact dialog, set `BOSING_FORMSUBMIT_TEST_RECIPIENT` in the ignored `.env.development.local` file. GitHub Pages reads the same name from a GitHub Actions repository variable. Use an LTJ test inbox or its FormSubmit alias. The configured destination appears in the exported HTML. Submit sample details and confirm the address in the first message from FormSubmit. The email link stays available when the test recipient is unset.
 
@@ -21,6 +23,17 @@ Routes and styles are in `app/`, checks in `scripts/`, and the IDE configuration
 - Quality and fabrication. The Dutch CCR lists VCA** certificate 04189148 for BOSING Projects B.V. through 15 June 2028. NCI lists ISO 9001:2015 certificate 08050109 for Bosing Holding B.V. through 5 May 2029. Verify the entities and activities covered by the ISO certificate for each tender. The legacy services page mentions EN 1090. Verify the current EN 1090 certificate and execution class before making those claims. [VCA entry](https://ccr.ssvv.nl/#/details/54760/zO0M-dEPIiB1mbmMEv84huNyh6k) · [NCI certificate search](https://nci-certificering.nl/gecertificeerde-bedrijven/) · [Services and fabrication](https://bosing-bv.net/en/services)
 - The four service areas and the design verification process. [Services](https://bosing-bv.net/en/services) · [Systems Engineering](https://bosing-bv.net/en/news-all/141-se)
 - Company history, Tuzla and project contact. [Company history](https://bosing-bv.net/en/about) · [PROBOSING in Tuzla](https://probosing.ba/about) · [Amir Jatić’s published work contact](https://stagemarkt.nl/leerbedrijven/profiel_dea1dc00-4c21-e811-80e2-0050568f0ca6) · [Norwegian registered activities](https://virksomhet.brreg.no/nb/oppslag/enheter/938810230)
+- Newer references. [BOSING contract announcement for Limburg](https://nl.linkedin.com/posts/amir-jatic-b22a731_trots-op-bosing-team-en-samenwerking-met-activity-7263164083212881920-ip4_) · [Rozenburg-Zuid project overview from Liander](https://www.liander.nl/regio/noord-holland/rozenburg-zuid/incheonweg) · [Amir’s confirmation of BOSING’s involvement](https://nl.linkedin.com/posts/aline-van-keulen-47120512_liander-qirion-energietransitie-activity-7260687432788971520-XcbK)
+- Engineering, fabrication and installation references. [BOSING’s Oirschot update and photos](https://www.facebook.com/permalink.php?story_fbid=850632963734393&id=100063630910390) · [BOSING’s Capelle update on Facebook, 14 February 2019](https://www.facebook.com/people/Bosing/100063630910390/) · [Capelle project report from Netbeheer Nederland](https://www.netbeheernederland.nl/sites/default/files/Net_NL_nummer_27_38.pdf#page=2)
+- Product deliveries to Norway reported in 2022 and investment in engineering and production capacity reported in 2026. [15-year anniversary](https://nl.linkedin.com/posts/amir-jatic-b22a731_vandaag-viert-bosing-zijn-15-jarige-bestaan-activity-6894301664153518080-PEBT) · [Capacity update](https://nl.linkedin.com/posts/amir-jatic-b22a731_bosing-engineering-productie-activity-7460304724379172864--86P)
+
+## Questions for the next content review
+
+- Oirschot and Capelle. Request original project photographs and confirm which images and customer references can be published.
+- Limburg. Confirm the station name, design status, final deliverables and an image approved for publication.
+- Rozenburg-Zuid. Confirm the commissioning party for BOSING’s work package, the installation or other work BOSING performed, and an image that shows that work.
+- Norway and Luxembourg. Identify one reference per country, with the year, BOSING’s scope, the name we can publish and any usable photos.
+- Workshop. Confirm what was added, current capacity and one representative prefabricated delivery with a recent workshop photo.
 
 ## Production migration
 

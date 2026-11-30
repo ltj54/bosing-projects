@@ -5,7 +5,7 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "dev": "next dev --webpack -H 127.0.0.1 --port 3112",
+    "dev": "node scripts/dev.mjs",
     "build": "next build",
     "lint": "eslint app next.config.ts",
     "check:export": "node scripts/check-export.mts"

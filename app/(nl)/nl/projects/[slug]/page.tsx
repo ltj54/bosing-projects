@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import krimpenInsulators from "../../../../assets/krimpen-insulators.jpg";
 import { archiveTitle, ProjectArchive } from "../../../../project-archive";
 import { ProjectCase } from "../../../../project-case";
+import { substationReferences } from "../../../../substation-references";
 
 const cases = {
+  ...substationReferences.nl,
   krimpen: {
     title: "150\u00a0kV-station Krimpen",
     location: "Krimpen aan den IJssel, Nederland",
@@ -60,7 +62,7 @@ const cases = {
 };
 
 type CaseSlug = keyof typeof cases;
-type RouteProps = { params: Promise<{ slug: string }> };
+type RouteProps = Readonly<{ params: Promise<{ slug: string }> }>;
 
 function getCase(slug: string) {
   if (!Object.hasOwn(cases, slug)) notFound();
@@ -75,7 +77,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
   const { slug } = await params;
-  return { title: slug === "archive" ? archiveTitle.nl : getCase(slug).title };
+  if (slug === "archive") return { title: archiveTitle.nl };
+  const reference = getCase(slug);
+  return { title: reference.title, description: "summary" in reference ? reference.summary : undefined };
 }
 
 export default async function DutchProject({ params }: RouteProps) {

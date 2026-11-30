@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { ContactLink } from "./contact-dialog";
-import { companyCopy, nciRegisterUrl, vcaRegisterUrl } from "./company-copy";
+import { capacityUpdateUrl, companyCopy, nciRegisterUrl, norwayDeliveriesUrl, vcaRegisterUrl } from "./company-copy";
 import type { Language } from "./site-shell";
 
 export function CompanyPage({ language }: Readonly<{ language: Language }>) {
@@ -20,9 +21,13 @@ export function CompanyPage({ language }: Readonly<{ language: Language }>) {
           <p>{copy.team}</p>
           <h2>{copy.fabricationTitle}</h2>
           <p>{copy.fabrication}</p>
+          <p><Link className="text-link" href={`${home}projects/oirschot/`}>{copy.fabricationReference}</Link></p>
+          <p>{copy.capacityUpdate}</p>
+          <a className="text-link" href={capacityUpdateUrl}>{copy.capacityUpdateLink}</a>
         </div>
         <div className="case-copy">
           <h2>{copy.norwayTitle}</h2>
+          <p>{copy.norwayDeliveries} <a href={norwayDeliveriesUrl}>{copy.norwayDeliveriesLink}</a></p>
           <p>{copy.norway}</p>
           <a className="text-link" href="https://virksomhet.brreg.no/nb/oppslag/enheter/938810230">{copy.registry}</a>
         </div>

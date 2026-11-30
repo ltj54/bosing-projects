@@ -1,5 +1,7 @@
 export const vcaRegisterUrl = "https://ccr.ssvv.nl/#/details/54760/zO0M-dEPIiB1mbmMEv84huNyh6k";
 export const nciRegisterUrl = "https://nci-certificering.nl/gecertificeerde-bedrijven/";
+export const capacityUpdateUrl = "https://nl.linkedin.com/posts/amir-jatic-b22a731_bosing-engineering-productie-activity-7460304724379172864--86P";
+export const norwayDeliveriesUrl = "https://nl.linkedin.com/posts/amir-jatic-b22a731_vandaag-viert-bosing-zijn-15-jarige-bestaan-activity-6894301664153518080-PEBT";
 
 export const companyCopy = {
   en: {
@@ -9,8 +11,13 @@ export const companyCopy = {
     team: "BOSING started in the Netherlands in 2007. The engineering office in Tuzla opened in 2017 and works with the Dutch team on design and modelling for electrical and energy infrastructure.",
     fabricationTitle: "Steel fabrication",
     fabrication: "BOSING has fabricated steel in its own workshop since 2019. The facility has cutting, drilling, milling and welding equipment for structural steel and electrical equipment supports.",
+    capacityUpdate: "In May 2026, BOSING reported investing in additional engineering and production capacity, including support for prefabrication.",
+    fabricationReference: "Steel fabricated in Bosnia and Herzegovina for Oirschot",
+    capacityUpdateLink: "Read BOSING’s capacity update",
     norwayTitle: "Norwegian branch",
     norway: "BOSING Projects B.V. NUF is registered to supply and install steelwork, cable support systems and cable termination supports for substations and power transmission infrastructure in Norway. Its registered activities include installation coordination and site supervision.",
+    norwayDeliveries: "BOSING reported in 2022 that it had already supplied products to Norway.",
+    norwayDeliveriesLink: "Read BOSING’s 2022 company update",
     registry: "Norwegian registration",
     qualityTitle: "Quality and tender documentation",
     controlsTitle: "Project controls",
@@ -39,8 +46,13 @@ export const companyCopy = {
     team: "BOSING begon in 2007 in Nederland. Het engineeringkantoor in Tuzla opende in 2017 en werkt met het Nederlandse team aan ontwerpen en modellen voor elektrische installaties en energie-infrastructuur.",
     fabricationTitle: "Staalproductie",
     fabrication: "BOSING produceert sinds 2019 staal in de eigen werkplaats. De faciliteit beschikt over apparatuur voor snijden, boren, frezen en lassen van staalconstructies en ondersteuningen voor elektrische apparatuur.",
+    capacityUpdate: "In mei 2026 meldde BOSING te hebben geïnvesteerd in uitbreiding van de engineering- en productiecapaciteit. Het bedrijf noemt daarbij ook prefabricage.",
+    fabricationReference: "Staalproductie in Bosnië en Herzegovina voor Oirschot",
+    capacityUpdateLink: "Lees de capaciteitsupdate van BOSING",
     norwayTitle: "Noorse vestiging",
     norway: "BOSING Projects B.V. NUF is geregistreerd voor levering en montage van staalconstructies, kabeldraagsystemen en steunen voor kabelafsluitingen aan hoogspanningsstations en infrastructuur voor elektriciteitstransport in Noorwegen. De geregistreerde activiteiten omvatten ook montagecoördinatie en bouwplaatsbegeleiding.",
+    norwayDeliveries: "BOSING meldde in 2022 al producten aan Noorwegen te hebben geleverd.",
+    norwayDeliveriesLink: "Lees de bedrijfsupdate van BOSING uit 2022",
     registry: "Noorse registratie",
     qualityTitle: "Kwaliteit en aanbestedingsdocumentatie",
     controlsTitle: "Projectcontroles",

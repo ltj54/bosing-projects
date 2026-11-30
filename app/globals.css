@@ -616,6 +616,15 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
 .case-copy p { margin-bottom: 1.35rem; }
 .case-content.with-photo { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 .case-content.with-photo .project-photo { border: 1px solid var(--line); border-radius: .2rem; }
+.case-content.with-sources { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+.project-sources {
+  align-self: start;
+  padding: 1rem 1.25rem;
+  border-top: 2px solid #007dad;
+  background: var(--steel);
+}
+.project-sources h2 { font-size: 1.2rem; }
+.project-sources ul { margin: .3rem 0 0; padding-inline-start: 1.25rem; }
 
 .site-footer {
   background: var(--steel-grain), linear-gradient(112deg, #e4edf3, #f6fafc);
@@ -644,6 +653,7 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
   }
 
   .case-content.with-photo,
+  .case-content.with-sources,
   .company-details,
   .services,
   .split { grid-template-columns: minmax(0, 1fr); }
